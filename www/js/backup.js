@@ -94,7 +94,7 @@ async function exportData() {
       render();
       return;
     }
-    const dl = window.claude && claude.use ? await claude.use('downloads') : null;
+    const dl = window.cloudApi && cloudApi.use ? await cloudApi.use('downloads') : null;
     if (!dl) {
       bk.text = json;
       bk.msg = 'Збереження файлів на цьому пристрої недоступне.';
