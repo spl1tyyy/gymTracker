@@ -34,6 +34,24 @@ function render() {
   nv.classList.toggle('none', idx < 0);
   [...nv.children].forEach((b, i) => b.classList.toggle('on', i == idx));
 }
+// goBack() — системна кнопка «Назад» на Android: закриває вікно або форму, інакше повертає на
+// попередній екран. На головній згортає застосунок. Активне тренування лишається збереженим.
+function goBack() {
+  const d = $('#dlg');
+  if (d && d.classList.contains('on')) dlgNo();
+  else if (tab == 'p' && pick) {
+    if (cxOpen) {
+      cxOpen = false;
+      cxEdit = null;
+    } else pick = false;
+    cxArm = null;
+    render();
+  } else if (tab == 'l') go('p');
+  else if (tab != 'h') go('h');
+  else Capacitor.Plugins.App.minimizeApp();
+}
+if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App)
+  Capacitor.Plugins.App.addListener('backButton', goBack);
 // запуск: підключити власні вправи, намалювати екран і підтягнути дані з акаунта
 syncCx();
 render();
