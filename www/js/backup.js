@@ -58,9 +58,10 @@ function cleanBackup(o) {
       d: l.d,
       day: id(l.day),
       ex: (l.ex || [])
-        .filter((x) => has(x.id))
+        // підходи видаленої власної вправи (id з «u») лишаємо: у журналі вони мають зберегтися
+        .filter((x) => has(x.id) || /^u/.test(id(x.id)))
         .map((x) => ({
-          id: x.id,
+          id: id(x.id),
           sets: (x.sets || []).map((q) => ({ w: n(q.w) || 0, r: parseInt(q.r) || 0 })),
         })),
     }));

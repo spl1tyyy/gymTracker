@@ -58,7 +58,7 @@ h3 {
   margin: 0;
 }
 h1 {
-  font-size: 38px;
+  font-size: clamp(30px, 10.6vw, 38px);
   line-height: 1.05;
 }
 h2 {
