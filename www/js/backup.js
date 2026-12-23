@@ -66,8 +66,7 @@ function cleanBackup(o) {
     }));
   return { m, p, days, cd: ok.has(id(d.cd)) ? id(d.cd) : days[0].id, log, cx };
 }
-// exportData() — зберігає копію даних файлом (а якщо завантаження недоступне — показує текст для
-// копіювання).
+// exportData() — зберігає копію даних файлом (у застосунку Android — через меню «Поділитися»).
 async function exportData() {
   const json = JSON.stringify(
     {
@@ -98,9 +97,7 @@ async function exportData() {
     const dl = window.claude && claude.use ? await claude.use('downloads') : null;
     if (!dl) {
       bk.text = json;
-      bk.msg =
-        'Завантаження файлів тут недоступне. Скопіюйте текст нижче і збережіть його в ' +
-        'текстовий файл.';
+      bk.msg = 'Збереження файлів на цьому пристрої недоступне.';
       render();
       return;
     }
@@ -110,11 +107,9 @@ async function exportData() {
     });
     bk.msg = 'Копію збережено.';
   } catch (e) {
-    if (e && e.code == 'declined') bk.msg = 'Збереження скасовано.';
-    else {
-      bk.msg = 'Не вдалося зберегти файл. Скопіюйте текст нижче.';
-      bk.text = json;
-    }
+    if ((e && e.code == 'declined') || /cancel/i.test(String((e && (e.message || e)) || '')))
+      bk.msg = 'Збереження скасовано.';
+    else bk.msg = 'Не вдалося зберегти файл. Спробуйте ще раз.';
   }
   render();
 }
@@ -161,12 +156,8 @@ function applyImp() {
 }
 // bkNote() — повідомлення про результат збереження/відновлення (на сторінці «Програма»).
 const bkNote = () =>
-  bk.msg || bk.text
-    ? `<div class="card"><p class="mu" style="margin:0">${esc(bk.msg)}</p>${bk.text ? `<textarea
-      readonly rows="6" aria-label="Текст копії" style="width:100%;margin-top:10px;font:12px/1.3
-      monospace;background:var(--bg);color:var(--tx);border:1px solid
-      var(--bd);border-radius:10px;padding:8px"
-      onclick="this.select()">${esc(bk.text)}</textarea>` : ''}</div>`
+  bk.msg
+    ? `<div class="card"><p class="mu" style="margin:0">${esc(bk.msg)}</p></div>`
     : '';
 // dataCard() — картка «Копія даних» на головній сторінці.
 const dataCard = () =>
@@ -178,8 +169,4 @@ const dataCard = () =>
     onchange="importFile(this)">${bk.msg ? `<p class="mu" style="margin:10px 0
     0">${esc(bk.msg)}</p>` : ''}${bk.pend ? `<div class="grid" style="margin-top:10px"><button
     onclick="applyImp()">Замінити</button><button class="g"
-    onclick="bk={msg:'',pend:null,text:''};render()">Скасувати</button></div>` : ''}${bk.text ? `<textarea
-    readonly rows="6" aria-label="Текст копії" style="width:100%;margin-top:10px;font:12px/1.3
-    monospace;background:var(--bg);color:var(--tx);border:1px solid
-    var(--bd);border-radius:10px;padding:8px"
-    onclick="this.select()">${esc(bk.text)}</textarea>` : ''}</div>`;
+    onclick="bk={msg:'',pend:null,text:''};render()">Скасувати</button></div>` : ''}</div>`;
