@@ -122,8 +122,8 @@ async function cloudW() {
 async function cloudInit() {
   try {
     // перевірка, чи доступне хмарне сховище (інакше працюємо лише локально)
-    if (!(window.claude && claude.use)) return;
-    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!(window.cloudApi && cloudApi.use)) return;
+    const [db, user] = await Promise.all([cloudApi.use('db'), cloudApi.use('user')]);
     if (!db || !user) return;
     const id = await user.id();
     if (!id) return;
