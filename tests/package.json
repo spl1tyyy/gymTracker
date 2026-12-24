@@ -1,0 +1,14 @@
+{
+  "name": "fitness-tracker-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Автотести Fitness Tracker (Playwright)",
+  "scripts": {
+    "postinstall": "playwright install chromium",
+    "test": "playwright test",
+    "test:show": "playwright test --headed --workers=1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
